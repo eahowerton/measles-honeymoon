@@ -46,8 +46,8 @@ immunity_comparison_profiles <- function(s1_results, extremal, cohort) {
   }
   blue <- "#0072B2"
   orange <- "#D55E00"
-  profiles <- list(add_profile("reference", "all", "Emily reference",
-    "Emily's original: 95% immune at every age", baseline))
+  profiles <- list(add_profile("reference", "all", "Reference",
+    "Reference: 95% immune at every age", baseline))
   tilt_keys <- c("older_5", "younger_5")
   tilt_labels <- c("More immunity at younger ages", "Less immunity at younger ages")
   for (i in seq_along(tilt_keys)) {
@@ -140,11 +140,11 @@ immunity_comparison_draw <- function(profiles) {
     immunity_comparison_panel(profiles, LETTERS[i], titles[i])
   mtext("Initial immunity: whole-age tilts and cohort-shaped changes",
     outer = TRUE, side = 3, line = 3.4, font = 2, cex = 1.22)
-  mtext("Black dashed in every panel: Emily's original profile, 95% immune at every age.",
+  mtext("The black dashed line shows the reference profile: 95% immune at every age.",
     outer = TRUE, side = 3, line = 1.7, cex = 0.94)
   mtext("Blue adds immunity to the younger or named group; orange removes it. Compensation occurs at other ages.",
     outer = TRUE, side = 3, line = 0.3, cex = 0.91)
-  mtext("Every age-bin population and total susceptibility are unchanged; these are immunity profiles, not population age distributions.",
+  mtext("All profiles preserve the population of each age group and the total number susceptible.",
     outer = TRUE, side = 1, line = 0.9, cex = 0.84)
   mtext("All examples use a 5% relative susceptibility limit: at most 0.25 percentage points of immunity from the 95% reference.",
     outer = TRUE, side = 1, line = 2.1, cex = 0.84)

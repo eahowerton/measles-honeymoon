@@ -278,7 +278,7 @@ s1_reconstruction_main <- function() {
         max_age_population_difference <- max(max_age_population_difference, max(abs(delta)))
       }
     }
-    if (max_age_population_difference > 1e-7) stop("Population age trajectories changed across status tests.")
+    if (max_age_population_difference > 1e-7) stop("Population age trajectories differ between initial immunity profiles.")
     #' Drop age-resolved state arrays from a solution after validation
     #' @param x Solution list containing aggregate and age-specific trajectories.
     #' @return Solution list with aggregate trajectories and diagnostics retained.

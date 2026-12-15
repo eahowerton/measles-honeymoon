@@ -2,7 +2,7 @@
 
 `Honeymoon-immunity-sensitivity_CODEX.R` produces a three-page PDF and numerical tables for four younger/older susceptibility tilts at relative limits of 1% and 5%, using the model inputs and initial profiles from `FigureS1-further-analysis.pdf`.
 
-Page 1 shows threshold-region curves. Page 2 gives signed percentage timing deviations and analytical bounds; page 3 gives day-scale plots. In both summaries, the top row uses continuous times and bounds, and the bottom row uses first weekly exceedances and weekly bounds. Continuous whiskers are solid and weekly whiskers dashed. One whisker applies to both younger and older profiles at the specified perturbation amplitude; it is not a pair of overlapping intervals.
+Page 1 shows threshold-region curves. Page 2 gives signed percentage timing deviations and analytical bounds; page 3 gives day-scale plots. In both summaries, the top row uses continuous times and bounds, and the bottom row uses first weekly exceedances and weekly bounds. Continuous whiskers are solid and weekly whiskers dashed. One whisker applies to both younger and older profiles at the specified perturbation amplitude.
 
 ## Results
 

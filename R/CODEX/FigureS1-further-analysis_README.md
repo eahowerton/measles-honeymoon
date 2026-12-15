@@ -9,7 +9,7 @@
 | 3 | Four initial-immunity perturbations with population ages and infectious seed unchanged, years 0-10 |
 | 4 | The same four perturbations, years 0-50 |
 
-Inline mathematical quantities and the rolling-incidence equations are typeset with R's plotmath expressions, including the hatted transmission coefficient, recovery and mortality symbols, and subscripted reproduction number. No separate LaTeX compiler is required.
+The figures use R's `plotmath` notation and require no LaTeX installation.
 
 The interpretation distinguishes exact reconstruction of a specified trajectory from the similar qualitative dynamics observed across the tested initial-immunity perturbations. The initial reference is close to the disease-free equilibrium under 95% immunization, before the infectious seed and the decline to 20% coverage. Row A uses recovery-rate scaling to make the reconstructed transmission rate dimensionless and comparable in magnitude with R0. Row C is motivated by sensitivity of pointwise prevalence differences to small phase shifts; its notation uses a window W, chosen to be ten years here.
 
@@ -71,7 +71,7 @@ s1_reconstruction_baseline_style <- list(
 
 These settings control all three page-2 rows and their legend. Drawing order is interval, reference, instantaneous. The default widths leave red outer edges and black middle edges visible when the solid gold center coincides with them. Pages 3-4 use independent sensitivity styles.
 
-Use R line-type codes `1` for solid, `2` for dashed, `3` for dotted, or standard line-type names; `lwd` is a positive line-width multiplier and `col` accepts an R color name or hexadecimal color. After editing, run the `--plots-only --force` command above; no numerical reintegration is needed. The PDF caption describes layer order without hardcoding colors or line types, so it remains accurate after these edits.
+Use R line-type codes `1` for solid, `2` for dashed, `3` for dotted, or standard line-type names; `lwd` is a positive line-width multiplier and `col` accepts an R color name or hexadecimal color. After editing, run the `--plots-only --force` command above; no numerical reintegration is needed.
 
 The packages needed for numerical generation are `deSolve`, `KernSmooth`, and `nleqslv`; figures use base R graphics. Options `--dt`, `--long-dt`, `--long-hmax`, `--rtol`, and `--atol` allow refinement. Time horizons and the ten-year window are fixed for this four-page document. The default output is `diagnostics/FigureS1-further-analysis.pdf`. `--output=diagnostics/FigureS1-further-analysis-NAME.pdf` allows a named variant using letters, digits, hyphens, or underscores; output names outside that naming pattern or the diagnostics directory are rejected. Without `--force`, existing outputs are not replaced.
 
@@ -79,7 +79,7 @@ The packages needed for numerical generation are `deSolve`, `KernSmooth`, and `n
 
 The model uses weekly-discrete stable initial population age proportions, five WAIFW matrices rescaled to unvaccinated age-structured R0 approximately 17, population 500,000, recovery rate 365/14 per year, mortality 1/80 per year at every age, and an effective immunization decline from 95% to 20%. Initial totals are S=25,000, I=1, R=474,999. The single infectious seed is in the age bin ending at five years (4 2/3 to 5), transferred from recovered individuals.
 
-The population age profile is identical between scenarios, not frozen in time: aging, births, and deaths continue in every simulation. Because the demographic equations are independent of infection status with the same mortality rate in all compartments, matching each initial age-bin population gives the same demographic age trajectory in every case. The weekly-discrete initial demographic profile differs slightly from the continuous-ODE demographic equilibrium.
+Aging, births and deaths continue in every simulation. Because the demographic equations are independent of infection status with the same mortality rate in all compartments, matching each initial age-bin population gives the same demographic age trajectory in every case. The weekly-discrete initial demographic profile differs slightly from the continuous-ODE demographic equilibrium.
 
 For normalized reference susceptible age weights w, use a profile g equal to age-bin midpoint (older tilt) or its negative (younger tilt), and set
 
@@ -90,9 +90,9 @@ S'_a=S_a(1+\epsilon h_a),\quad
 I'_a=I_a,\quad R'_a=R_a+S_a-S'_a.
 $$
 
-The two percentages are epsilon=0.01 and 0.05. Each susceptible age weight changes by at most the stated percentage relative to its reference value; this is not moving 1% or 5% of the whole population. Recovered changes compensate in the same age bin. Every initial age-bin population and each aggregate initial compartment total are unchanged, and every state remains nonnegative. These younger/older directions are illustrative tests, not a worst-case bound over all immunity profiles.
+Each age bin’s susceptible count changes by at most 1% or 5% of its reference value ($\epsilon=0.01$ or $0.05$). The number recovered changes by the opposite amount in the same bin. Every initial age-bin population and each aggregate initial compartment total are unchanged, and every state remains nonnegative. These younger/older directions are illustrative tests, not a worst-case bound over all immunity profiles.
 
-Each instantaneous reconstruction uses a coefficient extracted from its specified source trajectory. With matching aggregate initial states and common demographic/recovery rates, it equals that source's own aggregate trajectory up to numerical tolerance. Page 2 therefore tests numerical reconstruction, not general homogeneous predictive equivalence. Pages 3-4 compare differently initialized immunity profiles at identical population ages: row C is an initial-status sensitivity discrepancy, not a solver-error measure.
+Each instantaneous reconstruction uses a coefficient extracted from its specified source trajectory. With matching aggregate initial states and common demographic/recovery rates, it equals that source's own aggregate trajectory up to numerical tolerance. On page 2, row C measures reconstruction error for the reference trajectory. On pages 3–4, it measures the effect of changing the initial age distribution of immunity while keeping each age-group population fixed.
 
 ## Rolling incidence definition
 
@@ -103,7 +103,7 @@ B(t)=C(t)-C(a(t)),\qquad
 E_{C,W}(t)=100\frac{B_{\mathrm{recon}}(t)-B_{\mathrm{ref}}(t)}{B_{\mathrm{ref}}(t)}.
 $$
 
-A positive percentage means more infections than the reference over the same window. Before year ten the window is [0,t], explicitly described on the pages; time zero is undefined and omitted. A zero reference window burden gives an undefined value, without a denominator floor. Very small reference burdens can give large percentages. This metric is less phase-sensitive than pointwise prevalence error, not phase-invariant: an outbreak crossing a window boundary can matter.
+A positive percentage means more infections than the reference over the same window. Before year ten the window is [0,t]. The relative difference is undefined at time zero and is omitted. A zero reference window burden gives an undefined value, without a denominator floor. Very small reference burdens can give large percentages. This metric is less phase-sensitive than pointwise prevalence error, not phase-invariant: an outbreak crossing a window boundary can matter.
 
 The metric avoids an ever-growing historical denominator. Early burden offsets eventually leave the window, while persistent differences in average recent incidence remain visible. Agreement in recent burden does not imply identical age-specific states or outbreak timing. Beta-hat/gamma provides a dimensionless scale for comparing the reconstructed aggregate transmission rate with R0.
 

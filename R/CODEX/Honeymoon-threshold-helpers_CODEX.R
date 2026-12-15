@@ -129,7 +129,7 @@ honeymoon_calculate <- function(saved, opts, helper) {
   for (k in seq_along(B)) for (j in seq_len(ncol(initial))) {
     original <- helper$get_Rt(m$matrices[[k]], initial[, j], m$beta[k],
                               m$gamma, m$mu, m$ages, 1)
-    record(paste0("NGM_matches_Emily_", k, "_", j), abs(original-radii[1, j, k]), 1e-11)
+    record(paste0("NGM_matches_get_Rt_", k, "_", j), abs(original-radii[1, j, k]), 1e-11)
   }
   H_cache <- new.env(parent = emptyenv())
   #' Cache the time integral of the susceptible-state propagator
