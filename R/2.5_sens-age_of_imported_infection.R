@@ -232,7 +232,7 @@ p2 = betahat_initI_sensitivity_overtime %>%
 
 plot_grid(p1 + theme(legend.position = "right"), p2, ncol = 1, rel_heights = c(0.3, 0.75), align = "v", axis = "lr", 
           labels = c("A", "B"), label_size = 8)
-ggsave("figures/betahat_sens_init_i_age.pdf", width = 7, height = 6.5)
+ggsave("figures/betahat_sens_age_of_imported_infection.pdf", width = 7, height = 6.5)
 
 
 # values for text
