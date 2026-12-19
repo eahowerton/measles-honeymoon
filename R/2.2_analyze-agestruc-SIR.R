@@ -115,6 +115,7 @@ honeymoon_period = rt_after_release_full_long %>%
   mutate(min_time = min(time), .by = c("waifw_id", "start_vax", "release_vax")) %>%
   filter(time == min_time) %>%
   select(-min_time)
+saveRDS(honeymoon_period, "data/output-data/honeymoon_period_waifw.rds")
 
 honeymoon_period %>%
   filter(start_vax == 0.95) %>%
