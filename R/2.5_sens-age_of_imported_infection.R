@@ -54,29 +54,6 @@ honeymoon_period = rt_after_release_full_long %>%
   filter(time == min_time) %>%
   select(-min_time)
 
-# now calculate betahat/beta at each of these points
-# assuming a different initial infected individual
-#' @param x vector of all age-structured states, arranged by agegroup and compartment
-#' (ie youngest S, I, R to oldest S, I, R)
-#' @param waifw waifw matrix
-#' @param beta waifw-specific transmission rate (ie after R0 standardization)
-calc_betahat = function(x, waifw, beta, age_classes, compartments, 
-                        age_to_introduce_i = 5){
-  nage = length(age_classes)
-  ncomp = length(compartments)
-  x_mat = matrix(x, ncol = ncomp, nrow = nage, 
-                 dimnames = list(age_classes, compartments), 
-                 byrow = TRUE)
-  x_mat[which(age_classes == age_to_introduce_i), "I"] = 1
-  x_mat[which(age_classes == age_to_introduce_i), "R"] = x_mat[which(age_classes == age_to_introduce_i), "R"] - 1
-  N = sum(x_mat)
-  tot_I = sum(x_mat[, "I"])
-  tot_S = sum(x_mat[, "S"])
-  lambda = waifw %*% (beta/N * x_mat[, "I"])
-  beta_hat = sum(lambda * x_mat[, "S"])/ ((tot_I * tot_S)/N)
-  return(beta_hat)
-}
-
 chosen_start_vax = round(c(0.95), 3)
 chosen_release_vax = round(seq(0, 0.9, 0.1),3)
 init_i_ages = c(1:15, 25, 50)
@@ -133,6 +110,8 @@ for(sv in 1:length(chosen_start_vax)){
     }
   }
 }
+
+saveRDS(betahat_initI_sensitivity, "data/output-data/betahat_initI_sensitivity.rds")
 
 # plot betahat/beta at honeymoon time period
 p1 = betahat_initI_sensitivity %>% 
@@ -199,6 +178,8 @@ for(sv in 1:length(chosen_start_vax)){
     }
   }
 }
+
+saveRDS(betahat_initI_sensitivity_overtime, "data/output-data/betahat_initI_sensitivity_overtime.rds")
 
 release_vax_to_plot = round(seq(0, 0.8, 0.2),2)
 init_i_to_plot = c(2, 5, 10)

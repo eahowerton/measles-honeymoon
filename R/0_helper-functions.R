@@ -333,5 +333,26 @@ get.polymod.WAIFW <- function (age_classes = (1:90),
 }
 
 
-
+# now calculate betahat/beta at each of these points
+# assuming a different initial infected individual
+#' @param x vector of all age-structured states, arranged by agegroup and compartment
+#' (ie youngest S, I, R to oldest S, I, R)
+#' @param waifw waifw matrix
+#' @param beta waifw-specific transmission rate (ie after R0 standardization)
+calc_betahat = function(x, waifw, beta, age_classes, compartments, 
+                        age_to_introduce_i = 5){
+  nage = length(age_classes)
+  ncomp = length(compartments)
+  x_mat = matrix(x, ncol = ncomp, nrow = nage, 
+                 dimnames = list(age_classes, compartments), 
+                 byrow = TRUE)
+  x_mat[which(age_classes == age_to_introduce_i), "I"] = 1
+  x_mat[which(age_classes == age_to_introduce_i), "R"] = x_mat[which(age_classes == age_to_introduce_i), "R"] - 1
+  N = sum(x_mat)
+  tot_I = sum(x_mat[, "I"])
+  tot_S = sum(x_mat[, "S"])
+  lambda = waifw %*% (beta/N * x_mat[, "I"])
+  beta_hat = sum(lambda * x_mat[, "S"])/ ((tot_I * tot_S)/N)
+  return(beta_hat)
+}
 
